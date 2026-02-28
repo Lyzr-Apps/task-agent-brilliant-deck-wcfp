@@ -1,0 +1,68 @@
+{
+  "agent_name": "Goal Decomposition Agent",
+  "agent_id": "69a27a4fe558069e826f03fe",
+  "description": "Takes a complex goal description and breaks it into structured tasks with priority levels, task dependencies, estimated effort/time, assigned person, subtasks/checklists, progress percentage, and deadlines. Returns a complete task plan for review and editing.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "tasks": [
+        {
+          "id": "string",
+          "title": "string",
+          "description": "string",
+          "priority": "string",
+          "dependencies": [
+            "string"
+          ],
+          "effort_hours": "number",
+          "assignee": "string",
+          "subtasks": [
+            {
+              "id": "string",
+              "title": "string",
+              "completed": "boolean"
+            }
+          ],
+          "progress": "number",
+          "deadline": "string",
+          "status": "string"
+        }
+      ],
+      "summary": "string",
+      "total_effort_hours": "number",
+      "task_count": "number"
+    }
+  },
+  "example_response": {
+    "result": {
+      "tasks": [
+        {
+          "id": "sample string",
+          "title": "sample string",
+          "description": "sample string",
+          "priority": "sample string",
+          "dependencies": [
+            "sample string"
+          ],
+          "effort_hours": 0,
+          "assignee": "sample string",
+          "subtasks": [
+            {
+              "id": "sample string",
+              "title": "sample string",
+              "completed": false
+            }
+          ],
+          "progress": 0,
+          "deadline": "sample string",
+          "status": "sample string"
+        }
+      ],
+      "summary": "sample string",
+      "total_effort_hours": 0,
+      "task_count": 0
+    }
+  }
+}

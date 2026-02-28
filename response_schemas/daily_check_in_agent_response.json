@@ -1,0 +1,86 @@
+{
+  "agent_name": "Daily Check-In Agent",
+  "agent_id": "69a27a4f99680de146f8c1c0",
+  "description": "Conducts conversational daily check-ins by reviewing active tasks, asking the team lead about progress updates, blockers, and status changes. Updates task progress percentages and generates a concise daily summary with highlights, risks, and next-day priorities.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "summary": "string",
+      "tasks_updated": [
+        {
+          "task_id": "string",
+          "title": "string",
+          "previous_progress": "number",
+          "new_progress": "number",
+          "status": "string",
+          "notes": "string"
+        }
+      ],
+      "blockers": [
+        {
+          "task_id": "string",
+          "title": "string",
+          "blocker_description": "string",
+          "severity": "string"
+        }
+      ],
+      "at_risk": [
+        {
+          "task_id": "string",
+          "title": "string",
+          "risk_reason": "string",
+          "deadline": "string"
+        }
+      ],
+      "priorities_tomorrow": [
+        "string"
+      ],
+      "project_health": "string",
+      "completion_rate": "number",
+      "highlights": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "summary": "sample string",
+      "tasks_updated": [
+        {
+          "task_id": "sample string",
+          "title": "sample string",
+          "previous_progress": 0,
+          "new_progress": 0,
+          "status": "sample string",
+          "notes": "sample string"
+        }
+      ],
+      "blockers": [
+        {
+          "task_id": "sample string",
+          "title": "sample string",
+          "blocker_description": "sample string",
+          "severity": "sample string"
+        }
+      ],
+      "at_risk": [
+        {
+          "task_id": "sample string",
+          "title": "sample string",
+          "risk_reason": "sample string",
+          "deadline": "sample string"
+        }
+      ],
+      "priorities_tomorrow": [
+        "sample string"
+      ],
+      "project_health": "sample string",
+      "completion_rate": 0,
+      "highlights": [
+        "sample string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "project": "TaskForge - Project Management Agent",
+  "pattern": "Multiple Independent Agents",
+  "agents": [
+    {
+      "agent_id": "69a27a4fe558069e826f03fe",
+      "name": "Goal Decomposition Agent",
+      "type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.5,
+      "top_p": 0.95,
+      "trigger": "Break Down Goal on Plan Goal Screen",
+      "response_schema_file": "response_schemas/goal_decomposition_agent_response.json",
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "tools": [],
+      "managed_agents": []
+    },
+    {
+      "agent_id": "69a27a4f99680de146f8c1c0",
+      "name": "Daily Check-In Agent",
+      "type": "json",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "trigger": "Start Check-In on Dashboard",
+      "response_schema_file": "response_schemas/daily_check_in_agent_response.json",
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "tools": [],
+      "managed_agents": []
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "User Input", "nodeCategory": "input"},
+      {"id": "goal_decomposition_agent", "type": "Agent", "label": "Goal Decomposition Agent", "nodeCategory": "agent"},
+      {"id": "daily_checkin_agent", "type": "Agent", "label": "Daily Check-In Agent", "nodeCategory": "agent"},
+      {"id": "output_node", "type": "Output", "label": "Output", "nodeCategory": "end"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "goal_decomposition_agent"},
+      {"source": "input_node", "target": "daily_checkin_agent"},
+      {"source": "goal_decomposition_agent", "target": "output_node"},
+      {"source": "daily_checkin_agent", "target": "output_node"}
+    ]
+  }
+}
